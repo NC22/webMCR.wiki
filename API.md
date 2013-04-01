@@ -87,7 +87,7 @@ $html = $arrGen->arrowsGenerator('index.php?mode=control&do=log&', 1, 30, 5, 'ot
 обобщенным стилем вывода страниц из папки style/other/ ( файлы стилей common_list.html, common_list.html, common_list_item.html, common_list_item_selected.html )
 
 
-Menager::**ShowStaticPage($page)**	- возвращает текст статической страницы $page . 
+**Menager::ShowStaticPage($page)**	- возвращает текст статической страницы $page . 
 
 ### Класс пользователя
 
@@ -97,12 +97,16 @@ _User_
 
 User($input, $method) - создает объект User, ищет пользователя в БД по заданым критериям $input - значение поля в БД, а $method - название поля
 
-Если пользователь не найден по заданому критерию User->id() - возвратит false
+Если пользователь не найден по заданому критерию User->**id()** - возвратит false
 
 User->**id()**	- ID пользователя
+
 User->**ip()**	- IP адресс последней авторизации
+
 User->**name()**	- логин пользователя
-User->**group()**	- ID группы пользователя | User->getGroupName() - название группы
+
+User->**group()**	- ID группы пользователя | User->**getGroupName()** - название группы
+
 User->**lvl()**	- уровень доступа ( зависит от группы )
 
 User->**getPermission($param)** - значение для разрешения $param
