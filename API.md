@@ -59,13 +59,19 @@ _Список доступных опций_
 
 _TextBase_	- статический класс. Работа со строками с учетом кодировки ( у нас UTF-8, так что например для вычесления длинны строки стандартный strlen не подойдет )
 
-TextBase::**SQLSafe($text)**	- обезопасить строку для встраивания в SQL - запрос
-TextBase::**HTMLDestruct($text)**	- замена всех HTML тегов на HTML сущности
-TextBase::**HTMLRestore($text)**	- обратно HTMLDestruct
-TextBase::**StringLen($text)**	- длинна строки
-TextBase::**CutString($text, $from = 0, $to = 255)** - вырезать строку
-TextBase::**CutWordWrap($text)**	- вырезать переносы строки
-TextBase::**WordWrap($text, $width = 60, $break = "\n")** - разбить длинные слова пробелами через каждые $width - символов
+**TextBase::SQLSafe($text)**	- обезопасить строку для встраивания в SQL - запрос
+
+**TextBase::HTMLDestruct($text)**	- замена всех HTML тегов на HTML сущности
+
+**TextBase::HTMLRestore($text)**	- обратно HTMLDestruct
+
+**TextBase::StringLen($text)**	- длинна строки
+
+**TextBase::CutString($text, $from = 0, $to = 255)** - вырезать строку
+
+**TextBase::CutWordWrap($text)**	- вырезать переносы строки
+
+**TextBase::WordWrap($text, $width = 60, $break = "\n")** - разбить длинные слова пробелами через каждые $width - символов
 
 _Menager_		- узконаправленый менеджер вывода ( т.к. в большинстве случаев для вывода стилей используется захват в буфер, функции такого вывода имеют в названии префикс Show )
 
