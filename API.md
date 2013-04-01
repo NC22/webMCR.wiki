@@ -146,7 +146,7 @@ $save	- запомнить авторизацию
 
 Так например, в случае если пользователь авторизован выведет соответствующее сообщение 
 
-_<?php
+<?php
 require('./system.php');
 require(MCR_ROOT.'instruments/user.class.php');
 
@@ -157,7 +157,7 @@ MCRAuth::userLoad();
 if (empty($user)) exit('Please login before go to this page');
 if ($user->lvl() < 1) exit('You dont have permission for that');
 
-exit($user->name().' was here.');_
+exit($user->name().' was here.');
 
 ### Создание страниц - дополнений
 
