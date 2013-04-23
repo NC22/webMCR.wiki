@@ -3,13 +3,15 @@
 Рекомендуется создавать новые php - файлы вывода в папке location, а не делать их независимыми
 
 К таким файлам можно получить доступ по ссылке - www.example.com/?mode=название_файла_без_формата (в случае если включен mode_rewrite также www.example.com/go/название_файла_без_формата)
+
 Встроеный таким образом файл имеет доступ ко всем переменным движка ($user, $config, $bd_names ...) без подключения системных файлов (system.php и user.class.php) и выполнения инициализации вручную ( фактически эти файлы встраиваются через index.php и формируют вывод страницы )
+
 Пример минимального содержания для файла:
 
-<?php if (!defined('MCR')) exit;
+_<?php if (!defined('MCR')) exit;
 
 $page = 'Название страницы'; 
-$content_main = Menager::ShowStaticPage(STYLE_URL.'start-game.html'); 
+$content_main = Menager::ShowStaticPage(STYLE_URL.'start-game.html');_ 
 
 Где start-game.html - файл в папке стилей, с содержимым основного информационного блока.
 
