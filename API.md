@@ -10,11 +10,9 @@
 
 <?php if (!defined('MCR')) exit;
 
-$page = 'Название страницы';
- 
-$content_main .= Menager::ShowStaticPage(STYLE_URL . 'start-game.html'); // 2.0 - 2.15
-
-$content_main .= View::ShowStaticPage('start-game.html'); // 2.3 +
+$page = 'Название страницы'; <br> 
+$content_main .= Menager::ShowStaticPage(STYLE_URL . 'start-game.html'); // 2.0 - 2.15 <br>
+$content_main .= View::ShowStaticPage('start-game.html'); // 2.3 + <br>
 
 Где start-game.html - файл в папке стилей, с содержимым основного информационного блока.
 
@@ -81,37 +79,28 @@ _Список доступных опций_
 
 _TextBase_	- статический класс. Работа со строками с учетом кодировки ( у нас UTF-8, так что например для вычесления длинны строки стандартный strlen не подойдет )
 
-**TextBase::HTMLDestruct($text)**	- замена всех HTML тегов на HTML сущности
-
-**TextBase::HTMLRestore($text)**	- обратно HTMLDestruct
-
-**TextBase::StringLen($text)**	- длинна строки
-
-**TextBase::CutString($text, $from = 0, $to = 255)** - вырезать строку
-
-**TextBase::CutWordWrap($text)**	- вырезать переносы строки
-
-**TextBase::WordWrap($text, $width = 60, $break = "\n")** - разбить длинные слова пробелами через каждые $width - символов
+**TextBase::HTMLDestruct($text)**	- замена всех HTML тегов на HTML сущности<br>
+**TextBase::HTMLRestore($text)**	- обратно HTMLDestruct<br>
+**TextBase::StringLen($text)**	- длинна строки<br>
+**TextBase::CutString($text, $from = 0, $to = 255)** - вырезать строку<br>
+**TextBase::CutWordWrap($text)**	- вырезать переносы строки<br>
+**TextBase::WordWrap($text, $width = 60, $break = "\n")** - разбить длинные слова пробелами через каждые $width - символов<br>
 
 _View_	- узконаправленый менеджер вывода ( т.к. в большинстве случаев для вывода стилей используется захват в буфер, функции такого вывода имеют в названии префикс Show )
 
-**View($style_sd)** - создает объект View, $style_sd - базовая поддиректория в папки стилей
+**View($style_sd)** - создает объект View, $style_sd - базовая поддиректория в папки стилей<br>
 View->**arrowsGenerator($link, $curpage, $itemsnum, $per_page, $prefix = false)** - генерация кнопок многостраничного листинга
 
-$link		- общая ссылка
-
-$curpage	- текущая страница
-
-$itemsnum	- количество объектов всего
-
-$per_page	- количество объектов выводимых на одну страницу
-
-$prefix		- формирует название файлов оформления ( если не задавать будет использоваться оформление по умолчанию из папки темы оформления other/common )
+$link		- общая ссылка<br>
+$curpage	- текущая страница<br>
+$itemsnum	- количество объектов всего<br>
+$per_page	- количество объектов выводимых на одну страницу<br>
+$prefix		- формирует название файлов оформления ( если не задавать будет использоваться оформление по умолчанию из папки темы оформления other/common )<br>
 
 _Пример:_
 
-$arrGen = new View();
-$html = $arrGen->arrowsGenerator('index.php?mode=control&do=log&', 1, 30, 5);
+$arrGen = new View(); <br>
+$html = $arrGen->arrowsGenerator('index.php?mode=control&do=log&', 1, 30, 5);<br>
 
 где $html содержит HTML код кнопок перехода по страницам с текущей страницей - 1, общим числом страниц 6
 
@@ -127,17 +116,12 @@ _User_
 
 Если пользователь не найден по заданому критерию User->**id()** - возвратит false
 
-User->**id()**	- ID пользователя
-
-User->**ip()**	- IP адресс последней авторизации
-
-User->**name()**	- логин пользователя
-
-User->**group()**	- ID группы пользователя | User->**getGroupName()** - название группы
-
-User->**lvl()**	- уровень доступа ( зависит от группы )
-
-User->**getPermission($param)** - значение для разрешения $param
+User->**id()**	- ID пользователя<br>
+User->**ip()**	- IP адресс последней авторизации<br>
+User->**name()**	- логин пользователя<br>
+User->**group()**	- ID группы пользователя | User->**getGroupName()** - название группы<br>
+User->**lvl()**	- уровень доступа ( зависит от группы )<br>
+User->**getPermission($param)** - значение для разрешения $param<br>
 
 _Список доступных разрешений_
 
@@ -160,26 +144,23 @@ User->**authenticate($pass)** - проверка правильности вве
 
 User->**login($tmp, $ip, $save = false)** - авторизация и создание сессии, временных файлов на стороне клиента в случае если авторизационные данные нужно запомнить
 
-$tmp	- ID сессии ( рекомендуется использовать randString( 15 ) для генерации уникального идентификатора )
-
-$ip	- IP адресс
-
-$save	- запомнить авторизацию
-
+$tmp	- ID сессии ( рекомендуется использовать randString( 15 ) для генерации уникального идентификатора )<br>
+$ip	- IP адресс<br>
+$save	- запомнить авторизацию<br>
 
 **MCRAuth::userLoad()** - воссатновления сессии пользователя - если пройдет успешно то $user != false
 
 Так например, в случае если пользователь авторизован выведет соответствующее сообщение 
 
-<?php
-require('./system.php');
-require(MCR_ROOT.'instruments/user.class.php');
+<?php<br>
+require('./system.php');<br>
+require(MCR_ROOT.'instruments/user.class.php');<br>
 
 BDConnect('login');
 
 MCRAuth::userLoad();  	
 
-if (empty($user)) exit('Please login before go to this page');
-if ($user->lvl() < 1) exit('You dont have permission for that');
+if (empty($user)) exit('Please login before go to this page');<br>
+if ($user->lvl() < 1) exit('You dont have permission for that');<br>
 
 exit($user->name().' was here.');
