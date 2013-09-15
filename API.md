@@ -10,8 +10,10 @@
 
 <?php if (!defined('MCR')) exit;
 
-$page = 'Название страницы'; 
+$page = 'Название страницы';
+ 
 $content_main .= Menager::ShowStaticPage(STYLE_URL . 'start-game.html'); // 2.0 - 2.15
+
 $content_main .= View::ShowStaticPage('start-game.html'); // 2.3 +
 
 Где start-game.html - файл в папке стилей, с содержимым основного информационного блока.
