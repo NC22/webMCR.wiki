@@ -33,22 +33,26 @@ $content_main .= View::ShowStaticPage('start-game.html'); // 2.3 + <br>
 
 ### Работа с БД 
 
-**BDConnect($script = 'default')**	- подключение к БД, если IP заблокирован - выход с выводом сообщения - "IP in blacklist". Входная переменная $script - любой идентификатор для исполняемого скрипта, используется только в логе коннектов
+Функции BD(), BDConnect() и TextBase::Safe() устарели и работают только в режиме использования php модуля mysql.
 
-**BD($sql)** - запрос в базу возвращает значение по аналогии с mysql_query, отличается тем, что пишет в лог ошибки запросов для отладки.
+function getDB() - возвращает объект-драйвер для работы с БД (интерфейс instruments/database/databaseInterface, методы описаны phpDoc)
 
-$sql - запрос в MySQL БД. $sql - перед отправкой необходимо обезопасить.
+instruments/database/databaseInterface - интерфейс драйвера; список аналогов методов класса PDO:
 
-Для этого есть базовая функция **TextBase::SQLSafe($var)** - обычно используется для обработки значения отдельной переменной, непосредственно в момент формирования запроса, единожды. 
+   * public function query($query);
+   * public function quote($var);
+   * public function prepare($queryTpl);
+   * public function lastInsertId();
 
-_Пример:_
+Работу с дополнительными методами можно посмотреть в любом файле проекта, т.к. зачастую для выполнения запросов используется метод ask (функционал prepare -> execute), а для получения одной строки из результирующего набора fetchRow (по сути prepare->execute->fetch)
 
-$unsafe_var = $_POST['var'];
-BD("SELECT `value` FROM `{$bd_names['data']}` WHERE `property`='".TextBase::SQLSafe($unsafe_var)."'");
+instruments/database/statementInterface - интерфейс подготовленного запроса к базе данных; список аналогов методов класса PDOStatement:
 
-_Названия новых таблиц заносить в массив $bd_names файл install/CMS/config и использовать в запросах соответственно.
-Использовать уже существующие по аналогии. (для таблицы пользователей существует так же массив с названиями почти всех полей)
-Названия ключей массива остаются неизменными и существующие на данный момент можно посмотреть в сгенерированном после установки файле config.php_
+   * public function setFetchMode($mode = 'assoc'); // доступны режимы выборки assoc, num, both
+   * public function fetch($mode = null); // доступны режимы выборки assoc, num, both
+   * public function rowCount();
+   * public function execute($data = null);
+   * public function bindValue($index, $data, $type = 'string'); // явно заданный тип данных ($type) параметра соответствует функции settype
 
 ### Отладка
 
